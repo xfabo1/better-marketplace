@@ -2,7 +2,6 @@
 
 import { useState, Suspense } from "react";
 import { useRouter } from "next/navigation";
-import Header from "@/components/Header";
 
 function ForgotPasswordForm() {
   const router = useRouter();
@@ -132,8 +131,7 @@ function ForgotPasswordFormFallback() {
 
 export default function ForgotPasswordPage() {
   return (
-    <div className="flex flex-col min-h-screen bg-white">
-      <Header />
+    <div className="flex flex-col flex-grow">
       <Suspense fallback={<ForgotPasswordFormFallback />}>
         <ForgotPasswordForm />
       </Suspense>

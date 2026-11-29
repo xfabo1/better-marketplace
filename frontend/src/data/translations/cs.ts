@@ -1,6 +1,7 @@
 export const csTranslations = {
   // Header
   "browse": "Procházet",
+  "add_listing": "Přidat inzerát",
   "sell": "Prodat",
   "my_listings": "Moje inzeráty",
   "profile": "Profil",

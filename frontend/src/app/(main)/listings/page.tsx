@@ -1,7 +1,6 @@
 "use client";
 
 import { getItems } from "@/api/itemApi";
-import Header from "@/components/Header";
 import Sidebar from "@/components/Sidebar";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { NO_IMAGE_URL } from "@/constants/images";
@@ -245,7 +244,7 @@ function ListingsContent() {
               </div>
               <input
                 type="text"
-                className="block w-full pl-10 pr-3 py-3 border border-gray-200 rounded-lg leading-5 bg-white placeholder-gray-500 focus:outline-none focus:border-primary focus:ring-0 transition duration-150 ease-in-out"
+                className="block w-full pl-10 pr-3 py-3 border border-gray-200 rounded-lg leading-5 bg-surface placeholder-gray-500 focus:outline-none focus:border-primary focus:ring-0 transition duration-150 ease-in-out"
                 placeholder={t("search_anything")}
                 value={localSearchQuery}
                 onChange={e => setLocalSearchQuery(e.target.value)}
@@ -259,7 +258,7 @@ function ListingsContent() {
             </button>
             <button
               type="button"
-              className="inline-flex items-center justify-center px-4 py-3 border border-gray-200 text-sm font-medium rounded-lg bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition duration-150 ease-in-out"
+              className="inline-flex items-center justify-center px-4 py-3 border border-gray-200 text-sm font-medium rounded-lg bg-surface hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition duration-150 ease-in-out"
               onClick={() => setIsFiltersOpen(!isFiltersOpen)}
             >
               <svg
@@ -280,7 +279,7 @@ function ListingsContent() {
             <div className="relative">
               <button
                 type="button"
-                className="inline-flex items-center justify-center px-4 py-3 border border-gray-200 text-sm font-medium rounded-lg bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition duration-150 ease-in-out"
+                className="inline-flex items-center justify-center px-4 py-3 border border-gray-200 text-sm font-medium rounded-lg bg-surface hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition duration-150 ease-in-out"
                 onClick={() => setIsSortMenuOpen(!isSortMenuOpen)}
               >
                 <svg
@@ -300,7 +299,7 @@ function ListingsContent() {
               </button>
 
               {isSortMenuOpen && (
-                <div className="origin-top-right absolute right-0 mt-2 w-56 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 z-10">
+                <div className="origin-top-right absolute right-0 mt-2 w-56 rounded-md shadow-lg bg-surface ring-1 ring-black ring-opacity-5 z-10">
                   <div className="py-1" role="menu" aria-orientation="vertical">
                     {sortOptions.map(option => (
                       <button
@@ -331,7 +330,7 @@ function ListingsContent() {
                 <input
                   type="text"
                   id="location"
-                  className="mt-1 block w-full border border-gray-200 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:border-primary focus:ring-0 bg-white"
+                  className="mt-1 block w-full border border-gray-200 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:border-primary focus:ring-0 bg-surface"
                   placeholder={t("enter_city")}
                   value={location}
                   onChange={e => setLocation(e.target.value)}
@@ -344,7 +343,7 @@ function ListingsContent() {
                 </label>
                 <select
                   id="condition"
-                  className="mt-1 block w-full border border-gray-200 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:border-primary focus:ring-0 bg-white"
+                  className="mt-1 block w-full border border-gray-200 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:border-primary focus:ring-0 bg-surface"
                   value={condition}
                   onChange={e => setCondition(e.target.value)}
                 >
@@ -362,7 +361,7 @@ function ListingsContent() {
                 </label>
                 <select
                   id="dateFilter"
-                  className="mt-1 block w-full border border-gray-200 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:border-primary focus:ring-0 bg-white"
+                  className="mt-1 block w-full border border-gray-200 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:border-primary focus:ring-0 bg-surface"
                   value={localDateFilter}
                   onChange={e => setLocalDateFilter(e.target.value)}
                 >
@@ -383,7 +382,7 @@ function ListingsContent() {
                     type="number"
                     id="minPrice"
                     placeholder={t("from")}
-                    className="block w-full border border-gray-200 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:border-primary focus:ring-0 bg-white"
+                    className="block w-full border border-gray-200 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:border-primary focus:ring-0 bg-surface"
                     value={localMinPrice}
                     onChange={e => setLocalMinPrice(e.target.value)}
                     min="0"
@@ -393,7 +392,7 @@ function ListingsContent() {
                     type="number"
                     id="maxPrice"
                     placeholder={t("to")}
-                    className="block w-full border border-gray-200 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:border-primary focus:ring-0 bg-white"
+                    className="block w-full border border-gray-200 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:border-primary focus:ring-0 bg-surface"
                     value={localMaxPrice}
                     onChange={e => setLocalMaxPrice(e.target.value)}
                     min="0"
@@ -408,9 +407,7 @@ function ListingsContent() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-white">
-      <Header />
-
+    <div className="flex flex-col flex-grow">
       <div className="flex-grow flex flex-col md:flex-row">
         <aside className="hidden md:block md:w-64 shrink-0">
           <div className="sticky top-16 h-[calc(100vh-4rem)]">
@@ -462,7 +459,7 @@ function ListingsContent() {
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
                 {paginatedListings.map(listing => (
                   <Link href={`/listing/${listing.id}`} key={listing.id} className="group">
-                    <div className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 border border-gray-100 h-full flex flex-col">
+                    <div className="bg-surface rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 border border-gray-100 h-full flex flex-col">
                       <div className="relative h-32 w-full">
                         <Image
                           src={listing.imageUrl || NO_IMAGE_URL}
@@ -507,7 +504,7 @@ function ListingsContent() {
                     <button
                       onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
                       disabled={currentPage === 1}
-                      className="px-3 py-1 rounded-md mr-2 text-sm font-medium border border-gray-300 bg-white text-gray-500 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="px-3 py-1 rounded-md mr-2 text-sm font-medium border border-gray-300 bg-surface text-gray-500 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       &laquo; {t("previous")}
                     </button>
@@ -528,7 +525,7 @@ function ListingsContent() {
                               className={`mx-1 px-3 py-1 rounded-md text-sm font-medium ${
                                 currentPage === pageNum
                                   ? "bg-primary text-white"
-                                  : "border border-gray-300 bg-white text-gray-500 hover:bg-gray-50"
+                                  : "border border-gray-300 bg-surface text-gray-500 hover:bg-gray-50"
                               }`}
                             >
                               {pageNum}
@@ -557,7 +554,7 @@ function ListingsContent() {
                     <button
                       onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
                       disabled={currentPage === totalPages}
-                      className="px-3 py-1 rounded-md ml-2 text-sm font-medium border border-gray-300 bg-white text-gray-500 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="px-3 py-1 rounded-md ml-2 text-sm font-medium border border-gray-300 bg-surface text-gray-500 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {t("next")} &raquo;
                     </button>

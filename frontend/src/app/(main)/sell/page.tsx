@@ -3,7 +3,6 @@
 import { useState, Suspense, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import Header from "@/components/Header";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useAuth } from "@/contexts/AuthContext";
 import Link from "next/link";
@@ -190,7 +189,7 @@ function SellForm() {
     return (
       <main className="flex-grow py-8">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white shadow overflow-hidden sm:rounded-lg p-6 mb-6">
+          <div className="bg-surface shadow overflow-hidden sm:rounded-lg p-6 mb-6">
             <h1 className="text-2xl font-medium text-gray-900 mb-6">{t("create_listing")}</h1>
             <div className="space-y-6">
               <div className="mb-4">
@@ -209,7 +208,7 @@ function SellForm() {
   return (
     <main className="flex-grow py-8">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white shadow overflow-hidden sm:rounded-lg p-6 mb-6">
+        <div className="bg-surface shadow overflow-hidden sm:rounded-lg p-6 mb-6">
           <h1 className="text-2xl font-medium text-gray-900 mb-6">{t("create_listing")}</h1>
 
           <form onSubmit={handleSubmit} className="space-y-6">
@@ -413,7 +412,7 @@ function SellForm() {
                     <button
                       type="button"
                       onClick={() => removeImage(index)}
-                      className="absolute top-1 right-1 w-6 h-6 rounded-full bg-white shadow flex items-center justify-center"
+                      className="absolute top-1 right-1 w-6 h-6 rounded-full bg-surface shadow flex items-center justify-center"
                       aria-label="Remove image"
                     >
                       <svg
@@ -521,7 +520,7 @@ function SellForm() {
             <div className="border-t border-gray-200 pt-6 mt-6 flex justify-between">
               <Link
                 href="/"
-                className="py-3 px-6 text-sm font-medium text-gray-700 hover:text-gray-500 bg-white border border-gray-300 rounded-md shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-colors"
+                className="py-3 px-6 text-sm font-medium text-gray-700 hover:text-gray-500 bg-surface border border-gray-300 rounded-md shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-colors"
               >
                 {t("cancel")}
               </Link>
@@ -544,7 +543,7 @@ function SellFormFallback() {
   return (
     <main className="flex-grow py-8">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white shadow overflow-hidden sm:rounded-lg p-6 mb-6">
+        <div className="bg-surface shadow overflow-hidden sm:rounded-lg p-6 mb-6">
           <div className="animate-pulse">
             <div className="h-8 bg-gray-200 rounded w-1/3 mb-6"></div>
             <div className="space-y-6">
@@ -564,8 +563,7 @@ function SellFormFallback() {
 
 export default function SellPage() {
   return (
-    <div className="flex flex-col min-h-screen bg-gray-50">
-      <Header />
+    <div className="flex flex-col flex-grow">
       <Suspense fallback={<SellFormFallback />}>
         <SellForm />
       </Suspense>

@@ -1,7 +1,6 @@
 "use client";
 
 import { registerUser } from "@/api/authApi";
-import Header from "@/components/Header";
 import { useLanguage } from "@/contexts/LanguageContext";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -50,11 +49,9 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-gray-50">
-      <Header />
-      
+    <div className="flex flex-col flex-grow">
       <div className="flex-grow flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-md w-full bg-white shadow overflow-hidden sm:rounded-lg p-6">
+        <div className="max-w-md w-full bg-surface shadow overflow-hidden sm:rounded-lg p-6">
           <div className="text-center">
             <h2 className="text-2xl font-medium text-gray-900">
               {t('create_account') || "Vytvořit nový účet"}

@@ -1,7 +1,6 @@
 "use client";
 
 import { getItemById, getItems } from "@/api/itemApi";
-import Header from "@/components/Header";
 import { useLanguage } from "@/contexts/LanguageContext";
 import Image from "next/image";
 import Link from "next/link";
@@ -59,8 +58,7 @@ export default function ListingDetailPage() {
 
   if (isLoading) {
     return (
-      <div className="flex flex-col min-h-screen bg-gray-50">
-        <Header />
+      <div className="flex flex-col flex-grow">
         <main className="flex-grow flex items-center justify-center">
           <div className="text-center p-8">
             <div className="inline-block h-8 w-8 animate-spin rounded-full border-4 border-solid border-primary border-r-transparent align-[-0.125em] motion-reduce:animate-[spin_1.5s_linear_infinite]" role="status">
@@ -75,8 +73,7 @@ export default function ListingDetailPage() {
 
   if (hasError || !item) {
     return (
-      <div className="flex flex-col min-h-screen bg-gray-50">
-        <Header />
+      <div className="flex flex-col flex-grow">
         <main className="flex-grow flex items-center justify-center">
           <div className="text-center p-8">
             <h1 className="text-2xl font-medium text-gray-900 mb-4">{t("listing_not_found")}</h1>
@@ -96,9 +93,7 @@ export default function ListingDetailPage() {
   const categoryHref = `/listings?category=${encodeURIComponent(item.category ?? "")}`;
 
   return (
-    <div className="flex flex-col min-h-screen bg-gray-50">
-      <Header />
-
+    <div className="flex flex-col flex-grow">
       <main className="flex-grow py-6 md:py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-4 text-sm text-gray-500">
@@ -129,7 +124,7 @@ export default function ListingDetailPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <div className="lg:col-span-2">
-              <div className="bg-white rounded-lg shadow-sm overflow-hidden mb-6">
+              <div className="bg-surface rounded-lg shadow-sm overflow-hidden mb-6">
                 <div className="relative h-64 sm:h-96 w-full">
                   <Image
                     src={item.imageUrl || NO_IMAGE_URL}
@@ -141,7 +136,7 @@ export default function ListingDetailPage() {
                 </div>
               </div>
 
-              <div className="bg-white rounded-lg shadow-sm overflow-hidden mb-6">
+              <div className="bg-surface rounded-lg shadow-sm overflow-hidden mb-6">
                 <div className="p-6">
                   <h1 className="text-2xl font-medium text-gray-900 mb-2">{item.name}</h1>
 
@@ -182,13 +177,13 @@ export default function ListingDetailPage() {
               </div>
 
               {similarItems.length > 0 && (
-                <div className="bg-white rounded-lg shadow-sm overflow-hidden">
+                <div className="bg-surface rounded-lg shadow-sm overflow-hidden">
                   <div className="p-6">
                     <h2 className="text-lg font-medium text-gray-900 mb-4">{t("similar_items")}</h2>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                       {similarItems.map(similar => (
                         <Link href={`/listing/${similar.id}`} key={similar.id} className="group">
-                          <div className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 border border-gray-100 h-full flex flex-col">
+                          <div className="bg-surface rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 border border-gray-100 h-full flex flex-col">
                             <div className="relative h-32 w-full">
                               <Image
                                 src={similar.imageUrl || NO_IMAGE_URL}
@@ -216,7 +211,7 @@ export default function ListingDetailPage() {
             </div>
 
             <div className="lg:col-span-1">
-              <div className="bg-white rounded-lg shadow-sm overflow-hidden mb-6">
+              <div className="bg-surface rounded-lg shadow-sm overflow-hidden mb-6">
                 <div className="p-6">
                   <h2 className="text-lg font-medium text-gray-900 mb-4">{t("seller_info")}</h2>
                   {item.username && (
@@ -256,7 +251,7 @@ export default function ListingDetailPage() {
                 </div>
               </div>
 
-              <div className="bg-white rounded-lg shadow-sm overflow-hidden">
+              <div className="bg-surface rounded-lg shadow-sm overflow-hidden">
                 <div className="p-6">
                   <h2 className="text-lg font-medium text-gray-900 mb-2">{t("location")}</h2>
                   <p className="text-sm text-gray-900">{item.placeName}</p>

@@ -20,10 +20,10 @@ export default function Sidebar() {
   };
 
   return (
-    <div className="bg-white border-r border-gray-100 w-full md:w-64 flex-shrink-0">
+    <div className="h-full w-full flex-shrink-0 overflow-y-auto border-r border-border md:w-64">
       <div className="p-4">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-lg font-medium text-gray-900">{t('categories')}</h2>
+          <h2 className="font-display text-xl font-bold">{t('categories')}</h2>
           <button 
             className="md:hidden text-gray-500 hover:text-gray-700"
             onClick={() => setIsExpanded(!isExpanded)}
@@ -40,13 +40,13 @@ export default function Sidebar() {
           </button>
         </div>
         
-        <div className={`space-y-1 ${isExpanded ? 'block' : 'hidden md:block'}`}>
+        <div className={`space-y-0.5 ${isExpanded ? 'block' : 'hidden md:block'}`}>
           {categories && categories.map((category) => (
             category && (
-              <div key={category.id || `category-${Math.random()}`} className="mb-2">
+              <div key={category.id || `category-${Math.random()}`} className="mb-0.5">
                 <button
                   onClick={(e) => toggleCategory(category.id || '', e)}
-                  className="w-full flex items-center justify-between px-3 py-2 text-sm font-medium rounded-md text-gray-600 hover:text-primary hover:bg-gray-50"
+                  className="w-full flex items-center justify-between min-h-11 px-3 text-base font-medium rounded-xl hover:bg-surface-muted"
                 >
                   <span>{t(category.id)}</span>
                   <span className="text-gray-400">
@@ -69,7 +69,7 @@ export default function Sidebar() {
                         <Link
                           key={subcategory.id || `subcategory-${Math.random()}`}
                           href={subcategory.href}
-                          className="flex items-center px-3 py-2 text-sm text-gray-600 hover:text-primary hover:bg-gray-50 rounded-md"
+                          className="flex min-h-10 items-center px-3 text-[15px] text-muted rounded-xl hover:text-foreground hover:bg-surface-muted"
                         >
                           {t(subcategory.id)}
                         </Link>

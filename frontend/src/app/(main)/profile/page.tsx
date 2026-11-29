@@ -1,7 +1,6 @@
 "use client";
 
 import { useAuth } from "@/contexts/AuthContext";
-import Header from "@/components/Header";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { formatDate } from "@/lib/format";
@@ -46,8 +45,7 @@ export default function ProfilePage() {
 
   if (!isAuthenticated) {
     return (
-      <div className="flex flex-col min-h-screen bg-gray-50">
-        <Header />
+      <div className="flex flex-col flex-grow">
         <main className="flex-grow flex items-center justify-center">
           <div className="text-center p-8">
             <h1 className="text-2xl font-medium text-gray-900 mb-4">
@@ -67,12 +65,10 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="flex flex-col min-h-screen bg-gray-50">
-      <Header />
-
+    <div className="flex flex-col flex-grow">
       <main className="flex-grow py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white shadow overflow-hidden sm:rounded-lg mb-6">
+          <div className="bg-surface shadow overflow-hidden sm:rounded-lg mb-6">
             <div className="px-4 py-5 sm:px-6 flex justify-between items-center">
               <div>
                 <h1 className="text-2xl font-medium text-gray-900">{t("profile")}</h1>
@@ -82,7 +78,7 @@ export default function ProfilePage() {
               </div>
               <Link
                 href="/settings"
-                className="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary"
+                className="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-surface hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary"
               >
                 {t("edit_profile")}
               </Link>
@@ -123,7 +119,7 @@ export default function ProfilePage() {
             </div>
           </div>
 
-          <div className="bg-white shadow overflow-hidden sm:rounded-lg">
+          <div className="bg-surface shadow overflow-hidden sm:rounded-lg">
             <div className="px-4 py-5 sm:px-6">
               <h2 className="text-lg font-medium text-gray-900">{t("overview")}</h2>
               <p className="mt-1 max-w-2xl text-sm text-gray-500">{t("activity_stats")}</p>
