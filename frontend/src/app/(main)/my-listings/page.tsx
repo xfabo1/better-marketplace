@@ -1,6 +1,5 @@
 "use client";
 
-import Header from "@/components/Header";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { formatDate, formatPrice } from "@/lib/format";
 import Image from "next/image";
@@ -58,9 +57,7 @@ export default function MyListingsPage() {
   );
   
   return (
-    <div className="flex flex-col min-h-screen bg-white">
-      <Header />
-      
+    <div className="flex flex-col flex-grow">
       <main className="flex-grow">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="flex justify-between items-center mb-6">
@@ -103,7 +100,7 @@ export default function MyListingsPage() {
           {filteredListings.length > 0 ? (
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {filteredListings.map((listing) => (
-                <div key={listing.id} className="bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                <div key={listing.id} className="bg-surface border border-gray-200 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow">
                   <div className="relative h-48 bg-gray-200">
                     <Image
                       src={listing.imageUrl}

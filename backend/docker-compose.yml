@@ -1,7 +1,7 @@
 services:
   better-marketplace-db:
     container_name: better-marketplace-db
-    image: postgis/postgis
+    image: postgis/postgis:17-3.5
     environment:
     - POSTGRES_PASSWORD=changemelater
     - POSTGRES_USER=marketplace-user
@@ -10,6 +10,12 @@ services:
     - marketplace-data:/var/lib/postgresql/data
     ports:
     - "5432:5432"
+    healthcheck:
+      # Check over TCP: during first-time setup Postgres listens only on its local socket
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "marketplace-user", "-d", "marketplace"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
   marketplace-app:
     container_name: better-marketplace
     environment:
@@ -21,7 +27,8 @@ services:
       context: .
       dockerfile: ./Dockerfile
     depends_on:
-    - better-marketplace-db
+      better-marketplace-db:
+        condition: service_healthy
     ports:
     - "8080:8080"
 

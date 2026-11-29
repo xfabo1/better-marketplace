@@ -1,6 +1,7 @@
 export const enTranslations = {
   // Header
   "browse": "Browse",
+  "add_listing": "Add listing",
   "sell": "Sell",
   "my_listings": "My Listings",
   "profile": "Profile",

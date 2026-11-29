@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import Header from "@/components/Header";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -102,11 +101,9 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-gray-50">
-      <Header />
-
+    <div className="flex flex-col flex-grow">
       <div className="flex-grow flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-md w-full bg-white shadow overflow-hidden sm:rounded-lg p-6">
+        <div className="max-w-md w-full bg-surface shadow overflow-hidden sm:rounded-lg p-6">
           <div className="text-center">
             <h2 className="text-2xl font-medium text-gray-900">
               {t("login_to_account") || "Přihlásit se k účtu"}

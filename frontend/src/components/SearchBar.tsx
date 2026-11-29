@@ -54,7 +54,7 @@ export default function SearchBar({ onSearch }: SearchBarProps) {
             </div>
             <input
               type="text"
-              className="block w-full pl-10 pr-3 py-3 border border-gray-200 rounded-lg leading-5 bg-white placeholder-gray-500 focus:outline-none focus:border-primary focus:ring-0 transition duration-150 ease-in-out"
+              className="block w-full pl-10 pr-3 py-3 border border-gray-200 rounded-lg leading-5 bg-surface placeholder-gray-500 focus:outline-none focus:border-primary focus:ring-0 transition duration-150 ease-in-out"
               placeholder={t('search_anything')}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -68,7 +68,7 @@ export default function SearchBar({ onSearch }: SearchBarProps) {
           </button>
           <button
             type="button"
-            className="inline-flex items-center justify-center px-4 py-3 border border-gray-200 text-sm font-medium rounded-lg bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition duration-150 ease-in-out"
+            className="inline-flex items-center justify-center px-4 py-3 border border-gray-200 text-sm font-medium rounded-lg bg-surface hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition duration-150 ease-in-out"
             onClick={() => setIsFiltersOpen(!isFiltersOpen)}
           >
             <svg className="h-5 w-5 mr-2 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -87,7 +87,7 @@ export default function SearchBar({ onSearch }: SearchBarProps) {
               <input
                 type="text"
                 id="location"
-                className="mt-1 block w-full border border-gray-200 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:border-primary focus:ring-0 bg-white"
+                className="mt-1 block w-full border border-gray-200 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:border-primary focus:ring-0 bg-surface"
                 placeholder={t('enter_city')}
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
@@ -100,7 +100,7 @@ export default function SearchBar({ onSearch }: SearchBarProps) {
               </label>
               <select
                 id="condition"
-                className="mt-1 block w-full border border-gray-200 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:border-primary focus:ring-0 bg-white"
+                className="mt-1 block w-full border border-gray-200 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:border-primary focus:ring-0 bg-surface"
                 value={condition}
                 onChange={(e) => setCondition(e.target.value)}
               >
@@ -118,7 +118,7 @@ export default function SearchBar({ onSearch }: SearchBarProps) {
               </label>
               <select
                 id="dateFilter"
-                className="mt-1 block w-full border border-gray-200 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:border-primary focus:ring-0 bg-white"
+                className="mt-1 block w-full border border-gray-200 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:border-primary focus:ring-0 bg-surface"
                 value={dateFilter}
                 onChange={(e) => setDateFilter(e.target.value)}
               >
@@ -139,7 +139,7 @@ export default function SearchBar({ onSearch }: SearchBarProps) {
                   type="number"
                   id="minPrice"
                   placeholder={t('from')}
-                  className="block w-full border border-gray-200 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:border-primary focus:ring-0 bg-white"
+                  className="block w-full border border-gray-200 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:border-primary focus:ring-0 bg-surface"
                   value={minPrice}
                   onChange={(e) => setMinPrice(e.target.value)}
                   min="0"
@@ -149,7 +149,7 @@ export default function SearchBar({ onSearch }: SearchBarProps) {
                   type="number"
                   id="maxPrice"
                   placeholder={t('to')}
-                  className="block w-full border border-gray-200 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:border-primary focus:ring-0 bg-white"
+                  className="block w-full border border-gray-200 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:border-primary focus:ring-0 bg-surface"
                   value={maxPrice}
                   onChange={(e) => setMaxPrice(e.target.value)}
                   min="0"

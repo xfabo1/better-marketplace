@@ -2,7 +2,6 @@
 
 import { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import Header from "@/components/Header";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useAuth } from "@/contexts/AuthContext";
 
@@ -47,7 +46,7 @@ function SettingsContent() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h1 className="text-2xl font-medium text-gray-900 mb-6">{t("account_settings")}</h1>
 
-        <div className="bg-white shadow overflow-hidden sm:rounded-lg">
+        <div className="bg-surface shadow overflow-hidden sm:rounded-lg">
           <div className="border-b border-gray-200">
             <nav className="flex">
               <button
@@ -180,7 +179,7 @@ function SettingsContentFallback() {
     <main className="flex-grow py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="h-8 bg-gray-200 rounded mb-6 w-1/4 animate-pulse"></div>
-        <div className="bg-white shadow overflow-hidden sm:rounded-lg">
+        <div className="bg-surface shadow overflow-hidden sm:rounded-lg">
           <div className="border-b border-gray-200">
             <nav className="flex">
               <div className="px-6 py-4 w-28 h-10 bg-gray-200 rounded animate-pulse"></div>
@@ -204,8 +203,7 @@ function SettingsContentFallback() {
 
 export default function SettingsPage() {
   return (
-    <div className="flex flex-col min-h-screen bg-gray-50">
-      <Header />
+    <div className="flex flex-col flex-grow">
       <Suspense fallback={<SettingsContentFallback />}>
         <SettingsContent />
       </Suspense>

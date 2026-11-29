@@ -1,231 +1,147 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { ChevronDown, Menu, Plus, X } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 import LanguageSwitcher from "./LanguageSwitcher";
 
+const accountLinks = [
+  { href: "/my-listings", labelKey: "my_listings" },
+  { href: "/profile", labelKey: "profile" },
+  { href: "/settings", labelKey: "settings" },
+];
+
+const navLink = "px-3 py-2.5 font-medium hover:text-primary";
+const panelLink = "block w-full px-4 py-3 text-left font-medium hover:bg-surface-muted";
+const addButton =
+  "inline-flex items-center justify-center gap-1.5 rounded-full bg-foreground px-5 py-2.5 font-medium text-surface hover:bg-primary-hover";
+
 export default function Header() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
-  const { user, isAuthenticated, logout } = useAuth();
+  const [openPanel, setOpenPanel] = useState<"mobile" | "account" | null>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const { user, isAuthenticated, isLoading, logout } = useAuth();
   const { t } = useLanguage();
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const close = () => setOpenPanel(null);
+  const toggle = (panel: "mobile" | "account") =>
+    setOpenPanel((current) => (current === panel ? null : panel));
 
   const handleLogout = () => {
+    close();
     logout();
-    setIsUserMenuOpen(false);
   };
 
-  // Show a simplified header during server-rendering to avoid hydration mismatch
-  if (!mounted) {
-    return (
-      <header className="bg-white border-b border-gray-100 sticky top-0 z-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between h-16">
-            <div className="flex items-center">
-              <Link href="/" className="flex-shrink-0 flex items-center">
-                <span className="text-2xl font-bold text-primary">Better Marketplace</span>
-              </Link>
-              <div className="ml-4">
-                <LanguageSwitcher />
-              </div>
-            </div>
-          </div>
-        </div>
-      </header>
-    );
-  }
+  useEffect(() => {
+    if (!openPanel) return;
+
+    const onPointerDown = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) setOpenPanel(null);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpenPanel(null);
+    };
+
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [openPanel]);
+
+  const addListing = (
+    <Link href="/sell" className={addButton} onClick={close}>
+      <Plus className="h-4 w-4" aria-hidden="true" />
+      {t("add_listing")}
+    </Link>
+  );
+
+  const accountItems = (
+    <>
+      {accountLinks.map(({ href, labelKey }) => (
+        <Link key={href} href={href} className={panelLink} onClick={close}>
+          {t(labelKey)}
+        </Link>
+      ))}
+      <button type="button" className={panelLink} onClick={handleLogout}>
+        {t("logout")}
+      </button>
+    </>
+  );
 
   return (
-    <header className="bg-white border-b border-gray-100 sticky top-0 z-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-16">
-          <div className="flex items-center">
-            <Link href="/" className="flex-shrink-0 flex items-center">
-              <span className="text-2xl font-bold text-primary">Better Marketplace</span>
+    <header ref={headerRef} className="sticky top-0 z-10 bg-background">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <Link href="/" className="font-display text-[22px] font-bold tracking-tight" onClick={close}>
+          better<span className="text-accent">.</span>marketplace
+        </Link>
+
+        <div className="flex items-center gap-2">
+          <nav className="hidden items-center gap-2 md:flex">
+            <Link href="/listings" className={navLink}>
+              {t("browse")}
             </Link>
-            <div className="ml-4">
-              <LanguageSwitcher />
-            </div>
-          </div>
-          
-          <div className="hidden sm:ml-6 sm:flex sm:items-center space-x-4">
-            <Link href="/listings" className="text-gray-600 hover:text-primary px-3 py-2 text-sm font-medium">
-              {t('browse')}
-            </Link>
-            
-            {isAuthenticated && (
-              <Link href="/sell" className="text-gray-600 hover:text-primary px-3 py-2 text-sm font-medium">
-                {t('sell')}
-              </Link>
-            )}
-            
-            {isAuthenticated ? (
-              <div className="flex items-center space-x-4">
-                <Link href="/my-listings" className="text-gray-600 hover:text-primary px-3 py-2 text-sm font-medium">
-                  {t('my_listings')}
-                </Link>
-                
-                <div className="relative ml-3">
-                  <div>
-                    <button
-                      type="button"
-                      className="flex items-center text-gray-600 hover:text-primary px-3 py-2 text-sm font-medium focus:outline-none"
-                      onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
-                    >
-                      <span>{user?.name}</span>
-                      <svg className="ml-1 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                      </svg>
-                    </button>
-                  </div>
-                  
-                  {isUserMenuOpen && (
-                    <div className="origin-top-right absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5">
-                      <div className="py-1" role="menu" aria-orientation="vertical">
-                        <Link 
-                          href="/profile" 
-                          className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
-                          onClick={() => setIsUserMenuOpen(false)}
-                        >
-                          {t('profile')}
-                        </Link>
-                        <Link 
-                          href="/settings" 
-                          className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
-                          onClick={() => setIsUserMenuOpen(false)}
-                        >
-                          {t('settings')}
-                        </Link>
-                        <button 
-                          className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
-                          onClick={handleLogout}
-                        >
-                          {t('logout')}
-                        </button>
-                      </div>
+
+            {/* Rendered only once the stored login is read, to avoid a hydration mismatch */}
+            {!isLoading &&
+              (isAuthenticated ? (
+                <div className="relative">
+                  <button
+                    type="button"
+                    className={`${navLink} flex items-center gap-1`}
+                    aria-expanded={openPanel === "account"}
+                    onClick={() => toggle("account")}
+                  >
+                    {user?.name}
+                    <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                  {openPanel === "account" && (
+                    <div className="absolute right-0 mt-2 w-52 overflow-hidden rounded-xl border border-border bg-surface py-1 shadow-lg">
+                      {accountItems}
                     </div>
                   )}
                 </div>
-              </div>
-            ) : (
-              <div className="flex items-center space-x-3">
-                <Link 
-                  href="/login" 
-                  className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-primary hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary"
-                >
-                  {t('login')}
-                </Link>
-                <Link 
-                  href="/register" 
-                  className="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-primary bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary"
-                >
-                  {t('register')}
-                </Link>
-              </div>
-            )}
-          </div>
-          
-          <div className="sm:hidden flex items-center">
-            <button
-              type="button"
-              className="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-            >
-              <span className="sr-only">{t('open_menu')}</span>
-              {isMenuOpen ? (
-                <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
               ) : (
-                <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-              )}
-            </button>
-          </div>
+                <Link href="/login" className={navLink}>
+                  {t("login")}
+                </Link>
+              ))}
+          </nav>
+
+          <LanguageSwitcher />
+
+          <div className="hidden md:block">{addListing}</div>
+
+          <button
+            type="button"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-surface-muted md:hidden"
+            aria-expanded={openPanel === "mobile"}
+            aria-label={t("open_menu")}
+            onClick={() => toggle("mobile")}
+          >
+            {openPanel === "mobile" ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          </button>
         </div>
       </div>
-      
-      {isMenuOpen && (
-        <div className="sm:hidden border-t border-gray-100">
-          <div className="pt-2 pb-3 space-y-1">
-            <div className="px-4 py-2">
-              <LanguageSwitcher />
-            </div>
-            <Link 
-              href="/listings" 
-              className="block px-4 py-2 text-base font-medium text-gray-600 hover:text-primary hover:bg-gray-50"
-            >
-              {t('browse')}
-            </Link>
-            
-            {isAuthenticated && (
-              <Link 
-                href="/sell" 
-                className="block px-4 py-2 text-base font-medium text-gray-600 hover:text-primary hover:bg-gray-50"
-              >
-                {t('sell')}
-              </Link>
-            )}
-            
-            {isAuthenticated ? (
-              <>
-                <Link 
-                  href="/my-listings" 
-                  className="block px-4 py-2 text-base font-medium text-gray-600 hover:text-primary hover:bg-gray-50"
-                >
-                  {t('my_listings')}
-                </Link>
-                <div className="border-t border-gray-100 pt-2">
-                  <div className="px-4 py-2 text-base font-medium text-gray-900">
-                    {user?.name}
-                  </div>
-                  <Link 
-                    href="/profile" 
-                    className="block px-4 py-2 text-base font-medium text-gray-600 hover:text-primary hover:bg-gray-50"
-                  >
-                    {t('profile')}
-                  </Link>
-                  <Link 
-                    href="/settings" 
-                    className="block px-4 py-2 text-base font-medium text-gray-600 hover:text-primary hover:bg-gray-50"
-                  >
-                    {t('settings')}
-                  </Link>
-                  <button 
-                    className="block w-full text-left px-4 py-2 text-base font-medium text-gray-600 hover:text-primary hover:bg-gray-50"
-                    onClick={handleLogout}
-                  >
-                    {t('logout')}
-                  </button>
-                </div>
-              </>
+
+      {openPanel === "mobile" && (
+        <nav className="absolute inset-x-0 top-full border-b border-border bg-surface py-2 shadow-lg md:hidden">
+          <div className="px-4 py-2">{addListing}</div>
+          <Link href="/listings" className={panelLink} onClick={close}>
+            {t("browse")}
+          </Link>
+          {!isLoading &&
+            (isAuthenticated ? (
+              accountItems
             ) : (
-              <>
-                <Link 
-                  href="/login" 
-                  className="block px-4 py-2 text-base font-medium text-primary hover:bg-gray-50"
-                >
-                  {t('login')}
-                </Link>
-                <Link 
-                  href="/register" 
-                  className="block px-4 py-2 text-base font-medium text-gray-600 hover:text-primary hover:bg-gray-50"
-                >
-                  {t('register')}
-                </Link>
-              </>
-            )}
-          </div>
-        </div>
+              <Link href="/login" className={panelLink} onClick={close}>
+                {t("login")}
+              </Link>
+            ))}
+        </nav>
       )}
     </header>
   );
-} 
+}
