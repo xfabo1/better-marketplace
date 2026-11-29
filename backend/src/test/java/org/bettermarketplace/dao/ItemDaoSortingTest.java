@@ -34,7 +34,7 @@ class ItemDaoSortingTest {
 		itemDao.searchItems(queryWithBothCursors(null));
 
 		verify(itemDao).searchItems(null, null, null, null, null, null, null, LAST_UPDATED, null, null, null, 10,
-				"updated_at DESC", "<=");
+				"updated_at DESC, id DESC", "<=");
 	}
 
 	@Test
@@ -42,7 +42,7 @@ class ItemDaoSortingTest {
 		itemDao.searchItems(queryWithBothCursors(Sorting.OLDEST));
 
 		verify(itemDao).searchItems(null, null, null, null, null, null, null, LAST_UPDATED, null, null, null, 10,
-				"updated_at ASC", ">=");
+				"updated_at ASC, id ASC", ">=");
 	}
 
 	@Test
@@ -50,7 +50,7 @@ class ItemDaoSortingTest {
 		itemDao.searchItems(queryWithBothCursors(Sorting.PRICE_ASC));
 
 		verify(itemDao).searchItems(null, null, null, null, null, null, LAST_PRICE, null, null, null, null, 10,
-				"price ASC", ">=");
+				"price ASC, id ASC", ">=");
 	}
 
 	@Test
@@ -58,7 +58,7 @@ class ItemDaoSortingTest {
 		itemDao.searchItems(queryWithBothCursors(Sorting.PRICE_DESC));
 
 		verify(itemDao).searchItems(null, null, null, null, null, null, LAST_PRICE, null, null, null, null, 10,
-				"price DESC", "<=");
+				"price DESC, id DESC", "<=");
 	}
 
 	@Test
@@ -78,7 +78,7 @@ class ItemDaoSortingTest {
 				.build());
 
 		verify(itemDao).searchItems(16.6, 49.2, 100.0, 200.0, "bike", 5000.0, null, null, "new", "transport", "cars", 10,
-				"updated_at DESC", "<=");
+				"updated_at DESC, id DESC", "<=");
 	}
 
 	private static ItemSearchQuery queryWithBothCursors(Sorting sorting) {
