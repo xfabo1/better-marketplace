@@ -14,7 +14,8 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 
-const ITEMS_PER_PAGE = 9;
+// Divisible by 2, 3, 4 and 5, so the last row is full at every grid width
+const ITEMS_PER_PAGE = 60;
 const MAX_FETCHED_ITEMS = 100;
 
 // A search result plus the fields the card shows that we'll add after fetching
